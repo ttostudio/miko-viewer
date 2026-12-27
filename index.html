@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>巫女ハンター 3Dビューア</title>
+<meta name="claude:search" content="巫女ハンターの3Dキャラクターを、回して、近づいて見られるビューア。表情、ポーズ、動き、揺れる髪と袴、表示の切り替え、背景、画像の保存、原画との重ね合わせ比較ができる。3D model viewer for a cel-shaded shrine maiden game character.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<script>
+// before the first paint: theme, and the progress of reading this page
+(function () {
+  var t = ''; try { t = localStorage.getItem('miko-theme') || ''; } catch (e) { /* storage can be blocked */ }
+  document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  window.mikoRead = function (f) { var b = document.getElementById('loadbar'); if (!b) return; var p = Math.round(f * 50); b.style.setProperty('--p', p + '%'); b.setAttribute('aria-valuenow', p); document.getElementById('loadnum').textContent = p + '%'; };
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-tone="light">
+  <canvas id="view" tabindex="0" role="img" aria-label="巫女ハンターの3Dモデル。ドラッグまたは矢印キーで回転、ホイールまたは＋－キーで拡大"></canvas>
+
+  <div id="over" aria-hidden="false">
+    <span class="tag" id="tagA" hidden>原画</span><span class="tag" id="tagB" hidden>3Dモデル</span>
+    <div id="wipe" role="slider" tabindex="0" aria-label="ワイプの位置" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+    <div id="inkkey" hidden><span><i style="background:#00aac8"></i>原画だけ</span><span><i style="background:#e62828"></i>3Dだけ</span><span><i style="background:#3c143c"></i>重なり</span></div>
+  </div>
+
+  <header id="top">
+    <h1>巫女ハンター <span>3Dビューア</span></h1>
+    <div id="tools"></div>
+  </header>
+
+  <div id="play" role="group" aria-label="動きの再生" hidden></div>
+  <output id="fps" aria-hidden="true"></output>
+
+  <aside id="panel" aria-label="操作パネル">
+    <button type="button" id="grip" aria-label="パネルの大きさを変える"><i></i></button>
+    <div id="pages"></div>
+    <div id="tabs" role="tablist" aria-label="操作の種類"></div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="load" role="group" aria-label="読み込み">
+  <div>
+    <p class="t">巫女ハンター</p>
+    <p class="s">3Dビューア</p>
+    <div id="loadbar" role="progressbar" aria-label="読み込みの進み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p class="m"><span id="loadmsg">読み込んでいます</span><span id="loadnum">0%</span></p>
+    <noscript><p class="m">このページは JavaScript を使います。</p></noscript>
+  </div>
+</div>
+<script>window.MIKO_DATA={"inline":false,"start":"","files":{"hero_1.glb":{"bytes":13031152,"type":"model/gltf-binary"},"hero_2.glb":{"bytes":6533460,"type":"model/gltf-binary"},"hero_3.glb":{"bytes":950548,"type":"model/gltf-binary"},"light_1.glb":{"bytes":7992432,"type":"model/gltf-binary"},"light_2.glb":{"bytes":2678012,"type":"model/gltf-binary"},"light_3.glb":{"bytes":298120,"type":"model/gltf-binary"},"weapon.glb":{"bytes":812796,"type":"model/gltf-binary"},"ref_closeup.webp":{"bytes":1037452,"type":"image/webp"},"ref_sheet.webp":{"bytes":807586,"type":"image/webp"}},"models":{"hero":{"files":["hero_1.glb","hero_2.glb","hero_3.glb","weapon.glb"],"stats":{"triangles":129243,"vertices":101337,"meshes":65,"materials":23,"bones":240,"morphs":29,"clips":35,"textures":[[2048,2048],[2048,2048],[1024,1024],[512,64],[128,128],[2048,2048],[2048,2048],[1024,1024],[1024,1024],[1024,1024],[1024,1024],[1024,512],[1024,512],[1024,1024],[1024,1024],[512,512],[512,512],[2048,2048],[2048,2048],[2048,2048],[2048,2048],[1024,1024],[1024,1024],[1024,1024],[1024,1024]],"bytes":21327956}},"light":{"files":["light_1.glb","light_2.glb","light_3.glb","weapon.glb"],"stats":{"triangles":47236,"vertices":45088,"meshes":65,"materials":23,"bones":240,"morphs":29,"clips":35,"textures":[[1024,1024],[1024,1024],[512,512],[512,64],[128,128],[1024,1024],[1024,1024],[512,512],[512,512],[512,512],[512,512],[512,256],[512,256],[512,512],[512,512],[256,256],[256,256],[1024,1024],[1024,1024],[1024,1024],[1024,1024],[512,512],[512,512],[1024,1024],[1024,1024]],"bytes":11781360}}},"refs":{"closeup":{"file":"ref_closeup.webp","w":2000,"h":2000},"sheet":{"file":"ref_sheet.webp","w":2000,"h":1125}}}</script>
+<script src="app.js"></script>
+</body>
+</html>
